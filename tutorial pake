@@ -1,0 +1,65 @@
+# ===============================================
+# Tutorial: Download Banyak Lagu Sekaligus di Linux
+# Menggunakan Bash + yt-dlp + ffmpeg
+# ===============================================
+
+Pastikan file download_lagu.sh dan urls.txt berada dalam folder yang sama.
+Untuk urls.txt, isinya hanya link (satu link per baris), jangan digabung.
+
+1️⃣ Pastikan yt-dlp dan ffmpeg sudah terinstall
+
+Buka terminal, jalankan:
+
+yt-dlp --version
+ffmpeg -version
+
+Jika muncul versi, berarti sudah oke.
+Jika command tidak ditemukan, install:
+
+sudo apt update
+sudo apt install yt-dlp ffmpeg
+
+⚠️ Catatan: 
+Di Debian/Ubuntu, versi yt-dlp dari apt biasanya ketinggalan dan tidak bisa self-update.
+Jika muncul error 'Signature extraction failed' atau 'HTTP Error 400', update yt-dlp ke versi terbaru via pip:
+
+sudo apt remove yt-dlp
+python3 -m pip install -U yt-dlp
+Cek versi terbaru dengan:
+
+yt-dlp --version
+
+2️⃣ Pastikan script Bash siap
+
+Jika sudah menyimpan script sebagai download_lagu.sh, buat executable:
+
+chmod +x download_lagu.sh
+
+3️⃣ Jalankan script
+
+Pastikan urls.txt berada di folder yang sama dengan download_lagu.sh, lalu jalankan:
+
+./download_lagu.sh
+
+Script akan melakukan:
+- Membuat folder ~/Lagu_Download secara otomatis
+- Download semua lagu dari URL di urls.txt
+- Convert semua lagu ke MP3
+- Nama file disesuaikan dengan judul lagu
+
+⚠️ Jika muncul error:
+1. Versi yt-dlp ketinggalan → update via pip (lihat langkah 1)
+2. URL tidak valid atau private → cek ulang link di urls.txt
+
+4️⃣ Cek hasil download
+
+Setelah selesai, buka folder:
+
+cd ~/Lagu_Download
+ls
+
+Semua lagu harusnya sudah ada di situ dalam format MP3 siap diputar.
+
+===============================================
+Selesai! 🎉
+
